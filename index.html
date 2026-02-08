@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Marry Me? | For My Simran ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        /* Mobile-optimized floating hearts */
+        .floating-heart {
+            position: absolute;
+            color: #ff0080;
+            font-size: 16px;
+            opacity: 0.3;
+            z-index: 0;
+            animation: floatUp 15s infinite linear;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            position: relative;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: clamp(2.2rem, 8vw, 3.5rem);
+            background: linear-gradient(45deg, #ff6b9d, #ffd166);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+            letter-spacing: 1px;
+            line-height: 1.2;
+            padding: 0 10px;
+        }
+        
+        .couple-names {
+            font-size: clamp(1.8rem, 7vw, 2.5rem);
+            margin: 20px 0;
+            font-style: italic;
+            line-height: 1.3;
+            padding: 0 10px;
+        }
+        
+        .simran {
+            color: #ff6b9d;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+        }
+        
+        .himanshu {
+            color: #4cc9f0;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+        }
+        
+        .heart {
+            color: #ff6b9d;
+            animation: heartbeat 1.2s infinite;
+            display: inline-block;
+            margin: 0 8px;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        .subtitle {
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            color: #ffd166;
+            margin: 20px auto;
+            max-width: 95%;
+            line-height: 1.5;
+            text-align: center;
+            padding: 0 10px;
+        }
+        
+        .romantic-quote {
+            background: rgba(255, 107, 157, 0.1);
+            border-left: 3px solid #ff6b9d;
+            padding: 20px;
+            margin: 25px 10px;
+            border-radius: 10px;
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            line-height: 1.6;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        /* Mobile-optimized ring */
+        .ring-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 25px auto;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .ring {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 6px solid #ffd166;
+            border-radius: 50%;
+            top: 20px;
+            left: 20px;
+            box-shadow: 0 0 30px #ffd166, inset 0 0 15px rgba(255, 209, 102, 0.4);
+        }
+        
+        .diamond {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #4cc9f0, #4361ee);
+            top: 40px;
+            left: 40px;
+            transform: rotate(45deg);
+            box-shadow: 0 0 40px #4361ee;
+            z-index: 2;
+        }
+        
+        /* Content Sections for Mobile */
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        
+        .proposal-letter, .memories-section {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 0 auto;
+        }
+        
+        .letter-title, .memories-title {
+            font-size: clamp(1.5rem, 6vw, 2rem);
+            margin-bottom: 25px;
+            color: #ffd166;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 209, 102, 0.4);
+        }
+        
+        .typewriter {
+            min-height: 300px;
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            line-height: 1.7;
+            color: #f0f0ff;
+            position: relative;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border-left: 4px solid #ff6b9d;
+            font-family: 'Georgia', serif;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: #ff6b9d;
+            margin-left: 1px;
+            animation: blink 1s infinite;
+        }
+        
+        .signature {
+            text-align: center;
+            margin-top: 25px;
+            font-size: clamp(1.2rem, 5vw, 1.5rem);
+            color: #4cc9f0;
+            font-style: italic;
+            font-weight: bold;
+        }
+        
+        /* Memory Cards */
+        .memory-card {
+            position: relative;
+            padding: 20px;
+            margin: 20px 0;
+            background: rgba(255, 107, 157, 0.1);
+            border-radius: 12px;
+            text-align: left;
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .memory-card:active {
+            transform: scale(0.98);
+            background: rgba(255, 107, 157, 0.2);
+        }
+        
+        .memory-text {
+            color: #f0f0ff;
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            line-height: 1.6;
+        }
+        
+        /* Mobile-optimized Proposal Button */
+        .proposal-btn-container {
+            margin: 30px 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 0 10px;
+        }
+        
+        .proposal-btn {
+            background: linear-gradient(45deg, #ff6b9d, #ff4081);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            font-size: clamp(1.2rem, 5vw, 1.5rem);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .proposal-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.7);
+        }
+        
+        /* Future Section for Mobile */
+        .future-section {
+            margin-top: 30px;
+        }
+        
+        .future-title {
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            color: #ffd166;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .future-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .future-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .future-icon {
+            font-size: 2rem;
+            color: #ffd166;
+            margin-bottom: 10px;
+        }
+        
+        .future-text {
+            color: #e0e0ff;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer for Mobile */
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #b8b8d1;
+            font-size: clamp(0.9rem, 4vw, 1.1rem);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+            width: 100%;
+        }
+        
+        .final-message {
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            color: #ffd166;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        /* MOBILE-OPTIMIZED MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 40px rgba(255, 107, 157, 0.6);
+            border: 2px solid #ff6b9d;
+            animation: modalAppear 0.3s ease-out;
+        }
+        
+        @keyframes modalAppear {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .modal-title {
+            font-size: clamp(1.8rem, 7vw, 2.5rem);
+            color: #ffd166;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 209, 102, 0.6);
+            line-height: 1.3;
+            padding: 0 10px;
+        }
+        
+        .modal-message {
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            color: #e0e0ff;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            padding: 0 5px;
+        }
+        
+        .modal-hearts {
+            font-size: clamp(2rem, 8vw, 3rem);
+            color: #ff6b9d;
+            margin: 20px 0;
+            animation: heartbeat 1.2s infinite;
+        }
+        
+        /* Response Buttons for Mobile */
+        #responseButtons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+            width: 100%;
+        }
+        
+        .response-btn {
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            font-size: clamp(1.1rem, 4.5vw, 1.3rem);
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .response-btn:active {
+            transform: scale(0.97);
+        }
+        
+        .response-btn.yes {
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+        }
+        
+        .response-btn.romantic {
+            background: linear-gradient(45deg, #FF9800, #FF5722);
+        }
+        
+        /* Close button */
+        #closeModal {
+            background: linear-gradient(45deg, #ff6b9d, #4cc9f0);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        /* Memory Popup for Mobile */
+        .memory-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .memory-popup-content {
+            background: rgba(26, 26, 46, 0.98);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid #ff6b9d;
+            text-align: center;
+            width: 100%;
+            max-width: 95%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        /* Welcome Message for Mobile */
+        .welcome-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        /* Hide scrollbars but keep functionality */
+        .modal-content::-webkit-scrollbar,
+        .memory-popup-content::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .modal-content::-webkit-scrollbar-track,
+        .memory-popup-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .modal-content::-webkit-scrollbar-thumb,
+        .memory-popup-content::-webkit-scrollbar-thumb {
+            background: #ff6b9d;
+            border-radius: 10px;
+        }
+        
+        /* Ensure text is selectable */
+        .typewriter, .modal-message, .memory-text {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        
+        /* Prevent zoom on double-tap */
+        * {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div id="heartsContainer"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <header>
+            <h1>Will You Be My Forever?</h1>
+            
+            <div class="couple-names">
+                <span class="himanshu">Himanshu</span> 
+                <span class="heart">❤️</span> 
+                <span class="simran">Simran</span>
+            </div>
+            
+            <div class="ring-container">
+                <div class="ring"></div>
+                <div class="diamond"></div>
+            </div>
+            
+            <p class="subtitle">My dearest Simran, what we have is rare and beautiful. Our hearts have found their home in each other.</p>
+            
+            <div class="romantic-quote">
+                "The best love is the kind that awakens the soul and makes us reach for more." - Nicholas Sparks
+            </div>
+        </header>
+        
+        <div class="content">
+            <div class="proposal-letter">
+                <h2 class="letter-title">My Heart's Letter to You</h2>
+                <div class="typewriter" id="proposalLetter">
+                    <!-- Typewriter text will appear here -->
+                </div>
+                <div class="signature">With all my heart,<br><span class="himanshu">Himanshu</span></div>
+            </div>
+            
+            <div class="memories-section">
+                <h2 class="memories-title">Precious Moments</h2>
+                
+                <div class="memory-card" data-memory="1">
+                    <div class="memory-text">The first time I heard your voice - it felt like music I'd been waiting my whole life to hear.</div>
+                </div>
+                
+                <div class="memory-card" data-memory="2">
+                    <div class="memory-text">Seeing your smile for the first time - that moment is forever etched in my heart.</div>
+                </div>
+                
+                <div class="memory-card" data-memory="3">
+                    <div class="memory-text">When you said "I love you" - my world stopped and started anew all at once.</div>
+                </div>
+                
+                <div class="memory-card" data-memory="4">
+                    <div class="memory-text">Every conversation, every laugh, every shared dream - these are the treasures of my life.</div>
+                </div>
+                
+                <!-- Our Future Together -->
+                <div class="future-section">
+                    <h3 class="future-title">Our Beautiful Future</h3>
+                    <div class="future-grid">
+                        <div class="future-item">
+                            <div class="future-icon">🤝</div>
+                            <div class="future-text">First Meeting</div>
+                        </div>
+                        <div class="future-item">
+                            <div class="future-icon">💐</div>
+                            <div class="future-text">Roses For You</div>
+                        </div>
+                        <div class="future-item">
+                            <div class="future-icon">🎬</div>
+                            <div class="future-text">Movie Nights</div>
+                        </div>
+                        <div class="future-item">
+                            <div class="future-icon">🏡</div>
+                            <div class="future-text">Our Home</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- The Proposal Button - MOBILE OPTIMIZED -->
+                <div class="proposal-btn-container">
+                    <button class="proposal-btn" id="proposeBtn">
+                        <i class="fas fa-heart"></i> 
+                        Simran, Will You Marry Me?
+                        <i class="fas fa-gem"></i>
+                    </button>
+                </div>
+                
+                <p style="color: #ffd166; margin-top: 20px; font-size: 1.1rem; font-style: italic; text-align: center;">
+                    "I loved you before I met you, and I will love you long after we're together."
+                </p>
+            </div>
+        </div>
+        
+        <footer>
+            <p class="final-message">
+                Simran, you're not just my love story - you're my whole book.
+            </p>
+            <p>This website is a testament to my love for you - a love that knows no distance, only endless possibilities.</p>
+            <p style="margin-top: 20px; color: #4cc9f0; font-size: 1.2rem;">
+                Made with eternal love ❤️ by Himanshu for Simran
+            </p>
+        </footer>
+    </div>
+    
+    <!-- Response Modal - MOBILE OPTIMIZED -->
+    <div class="modal" id="responseModal">
+        <div class="modal-content">
+            <h2 class="modal-title" id="modalTitle">Simran, My Love...</h2>
+            <div class="modal-message" id="modalMessage">
+                This is the most important question I will ever ask. My heart has found its home in you, and I want to spend the rest of my life loving you, cherishing you, building a beautiful future with you. Will you marry me?
+            </div>
+            <div class="modal-hearts" id="modalHearts">💍💖👰</div>
+            <div id="responseButtons">
+                <!-- Buttons will be added here by JavaScript -->
+            </div>
+            <button class="proposal-btn" id="closeModal" style="padding: 14px 25px; font-size: 1.1rem; margin-top: 15px; max-width: 250px;">
+                <i class="fas fa-heart"></i> Forever and Always
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.codepen.io/1468070/romantic-piano.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="heartSound">
+        <source src="https://assets.codepen.io/1468070/heartbeat.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Create floating hearts background (mobile optimized)
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartCount = window.innerWidth < 768 ? 15 : 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 12 + 10) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        
+        createFloatingHearts();
+        
+        // Typewriter effect for proposal letter
+        const proposalLetter = document.getElementById('proposalLetter');
+        const heartSound = document.getElementById('heartSound');
+        const letterText = `My Beloved Simran,
+
+There are moments in life that define us. Meeting you was one of those moments. From our very first conversation, I knew there was something special about you.
+
+I remember the sound of your voice - how it made my heart skip a beat. I remember your smile - how it lit up my world. I remember the day you became mine - how it felt like coming home.
+
+Simran, what we have is extraordinary. Our connection defies distance because true love knows no boundaries.
+
+You've shown me what real love feels like. You're not just my girlfriend - you're my best friend, my confidante, my inspiration.
+
+That's why today, with all the courage and love in my heart, I'm asking you:
+
+Simran, will you marry me?
+
+Will you be my partner in this beautiful journey called life? Will you build a future with me, one filled with love, laughter, and endless happiness?
+
+I promise you this: I will cherish you every single day. I will support your dreams. I will be your strength and your comfort.
+
+Our story may have started differently than most, but I believe it will be more beautiful than any other.
+
+So, my beautiful Simran, will you make me the happiest man in the world? Will you be my wife?`;
+
+        let letterIndex = 0;
+        let isTyping = false;
+        
+        function typeWriter() {
+            if (letterIndex < letterText.length) {
+                isTyping = true;
+                proposalLetter.innerHTML = letterText.substring(0, letterIndex + 1) + '<span class="cursor"></span>';
+                letterIndex++;
+                
+                // Play heart sound occasionally
+                if (letterIndex % 30 === 0 && letterIndex < letterText.length - 10) {
+                    heartSound.currentTime = 0;
+                    heartSound.volume = 0.2;
+                    heartSound.play().catch(e => console.log("Sound play prevented"));
+                }
+                
+                setTimeout(typeWriter, 30);
+            } else {
+                isTyping = false;
+                proposalLetter.innerHTML = letterText;
+            }
+        }
+        
+        // Start typing after page loads
+        setTimeout(typeWriter, 1000);
+        
+        // Music player
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        
+        // Auto-play music on user interaction
+        function startMusic() {
+            if (backgroundMusic.paused) {
+                backgroundMusic.volume = 0.3;
+                backgroundMusic.play().catch(e => console.log("Music play prevented"));
+            }
+            // Remove event listeners after first interaction
+            document.removeEventListener('click', startMusic);
+            document.removeEventListener('touchstart', startMusic);
+        }
+        
+        document.addEventListener('click', startMusic);
+        document.addEventListener('touchstart', startMusic);
+        
+        // Memory card click
+        const memoryCards = document.querySelectorAll('.memory-card');
+        memoryCards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+                const messages = [
+                    "That first conversation - I was so nervous, but your warmth put me at ease immediately. I knew then that you were someone special.",
+                    "Seeing your smile for the first time was like seeing the sunrise after a long night. Everything became brighter, more beautiful.",
+                    "When you said those three words, my entire universe shifted. I had never felt so loved, so cherished, so complete.",
+                    "Every moment with you, whether we're talking about dreams or sharing silence, feels like a precious gift I will always treasure."
+                ];
+                
+                showMemoryMessage(messages[index]);
+            });
+        });
+        
+        function showMemoryMessage(message) {
+            const popup = document.createElement('div');
+            popup.className = 'memory-popup';
+            popup.innerHTML = `
+                <div class="memory-popup-content">
+                    <h3 style="color: #ffd166; margin-bottom: 15px; font-size: 1.5rem;">💖 A Precious Memory 💖</h3>
+                    <p style="color: #f0f0ff; font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px;">${message}</p>
+                    <div style="margin-top: 15px; color: #4cc9f0; font-size: 2rem;">❤️🌟✨</div>
+                    <button style="margin-top: 20px; padding: 12px 25px; background: linear-gradient(45deg, #ff6b9d, #4cc9f0); color: white; border: none; border-radius: 50px; cursor: pointer; font-size: 1rem; width: 100%;">Close</button>
+                </div>
+            `;
+            
+            document.body.appendChild(popup);
+            
+            // Close button
+            popup.querySelector('button').addEventListener('click', () => {
+                popup.remove();
+            });
+            
+            // Close on background click
+            popup.addEventListener('click', (e) => {
+                if (e.target === popup) {
+                    popup.remove();
+                }
+            });
+        }
+        
+        // Proposal button click - MOBILE OPTIMIZED
+        const proposeBtn = document.getElementById('proposeBtn');
+        const responseModal = document.getElementById('responseModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalHearts = document.getElementById('modalHearts');
+        const responseButtons = document.getElementById('responseButtons');
+        
+        proposeBtn.addEventListener('click', () => {
+            // Play heart sound
+            heartSound.currentTime = 0;
+            heartSound.volume = 0.3;
+            heartSound.play().catch(e => console.log("Sound play prevented"));
+            
+            // Update modal content
+            modalTitle.textContent = "Simran, My Love...";
+            modalMessage.textContent = "This is the most important question I will ever ask. My heart has found its home in you, and I want to spend the rest of my life loving you, cherishing you, building a beautiful future with you. Will you marry me?";
+            modalHearts.innerHTML = "💍💖👰";
+            
+            // Clear previous buttons
+            responseButtons.innerHTML = '';
+            
+            // Create YES button
+            const yesButton = document.createElement('button');
+            yesButton.className = 'response-btn yes';
+            yesButton.innerHTML = '<i class="fas fa-heart"></i> YES! Forever and Always!';
+            
+            // Create Romantic YES button
+            const romanticButton = document.createElement('button');
+            romanticButton.className = 'response-btn romantic';
+            romanticButton.innerHTML = '<i class="fas fa-star"></i> A Thousand Times YES!';
+            
+            // Add buttons to container
+            responseButtons.appendChild(yesButton);
+            responseButtons.appendChild(romanticButton);
+            
+            // Button click handlers
+            yesButton.addEventListener('click', () => {
+                celebrateEngagement("YES! Forever and Always!");
+            });
+            
+            romanticButton.addEventListener('click', () => {
+                celebrateEngagement("A Thousand Times YES!");
+            });
+            
+            // Show modal
+            responseModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        });
+        
+        // Close modal
+        document.getElementById('closeModal').addEventListener('click', () => {
+            responseModal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        });
+        
+        // Close modal when clicking outside
+        responseModal.addEventListener('click', (e) => {
+            if (e.target === responseModal) {
+                responseModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Celebrate engagement
+        function celebrateEngagement(responseType) {
+            modalTitle.textContent = "SHE SAID YES! 💍🎉";
+            modalMessage.textContent = `Simran, you've just made me the happiest man in existence! Our love story takes its most beautiful turn yet. I promise to cherish you, honor you, and love you more every single day of our lives together. This is just the beginning of forever!`;
+            modalHearts.innerHTML = "💖💖💖👰💍🤵💖💖💖";
+            
+            // Clear buttons
+            responseButtons.innerHTML = '';
+            
+            // Create celebration animation
+            createCelebration();
+            
+            // Add engagement message to page
+            const engagementMsg = document.createElement('div');
+            engagementMsg.innerHTML = `
+                <div style="text-align: center; padding: 20px; background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(76, 201, 240, 0.2)); border-radius: 15px; margin-top: 20px; border: 2px solid #ffd166;">
+                    <h2 style="color: #ffd166; font-size: 1.8rem; margin-bottom: 10px;">🎉 ENGAGED! 🎉</h2>
+                    <p style="color: #ffffff; font-size: 1.2rem; margin-bottom: 10px;">Himanshu & Simran are getting married!</p>
+                    <div style="font-size: 2rem; margin: 15px 0; color: #4cc9f0;">💍👩‍❤️‍💋‍👨💕</div>
+                    <p style="color: #ffd166; font-size: 1.1rem; font-style: italic;">"${responseType}" - Simran</p>
+                </div>
+            `;
+            
+            const footer = document.querySelector('footer');
+            footer.parentNode.insertBefore(engagementMsg, footer);
+        }
+        
+        // Create celebration animation
+        function createCelebration() {
+            // Create floating celebration emojis
+            const emojis = ['🎉', '💍', '✨', '💖', '💕', '🎊'];
+            
+            for (let i = 0; i < 20; i++) {
+                const emoji = document.createElement('div');
+                emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.position = 'fixed';
+                emoji.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.top = '100vh';
+                emoji.style.zIndex = '1001';
+                emoji.style.opacity = '0.9';
+                emoji.style.textShadow = '0 0 5px rgba(255, 255, 255, 0.8)';
+                document.body.appendChild(emoji);
+                
+                // Animate emoji floating up
+                const animation = emoji.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 0.9 },
+                    { transform: `translateY(-${window.innerHeight + 50}px) rotate(360deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 1500,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove emoji after animation
+                animation.onfinish = () => emoji.remove();
+            }
+        }
+        
+        // Show welcome message
+        setTimeout(() => {
+            showWelcomeMessage();
+        }, 500);
+        
+        function showWelcomeMessage() {
+            const welcome = document.createElement('div');
+            welcome.className = 'welcome-message';
+            welcome.innerHTML = `
+                <div style="background: rgba(26, 26, 46, 0.95); color: white; padding: 25px; border-radius: 15px; text-align: center; width: 90%; max-width: 400px; border: 2px solid #ff6b9d;">
+                    <h3 style="color: #ffd166; font-size: 1.5rem; margin-bottom: 15px;">💖 For My Simran 💖</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.5; margin-bottom: 20px;">My love, this is my heart speaking to you. Take your time and know that every word comes from the deepest part of my soul.</p>
+                    <button style="background: linear-gradient(45deg, #ff6b9d, #4cc9f0); color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-size: 1rem; width: 100%;">I'm Ready, My Love</button>
+                </div>
+            `;
+            
+            document.body.appendChild(welcome);
+            
+            welcome.querySelector('button').addEventListener('click', () => {
+                welcome.remove();
+                startMusic(); // Start music when user clicks ready
+            });
+        }
+        
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            // Force a resize event to fix layout
+            setTimeout(function() {
+                window.dispatchEvent(new Event('resize'));
+            }, 300);
+        });
+        
+        // Prevent accidental zoom on mobile
+        document.addEventListener('touchstart', function(event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+        
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
